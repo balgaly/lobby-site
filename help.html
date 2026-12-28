@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<!-- מדריך עזרה לוועדים ולדיירים. השרת מחליף לבד את מספר הבוט לפי BOT_NUMBER. להחליף ידנית את [כתובת מייל]. -->
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>עזרה | לובי</title>
+<meta name="description" content="מדריך פשוט ללובי, בוט התקלות של הבניין בוואטסאפ: איך הוועד מקים בניין, איך דיירים מצטרפים ומדווחים על תקלה, ומה קורה אחרי הדיווח.">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f7f4ee,#0e1320);--ink:light-dark(#16171b,#eef0f5);--mut:light-dark(#45474e,#c3c8d4);
+--card:light-dark(#ffffff,#18202f);--line:light-dark(#d9d2c2,#34405a);
+--acc:light-dark(#b84300,#ffa366);--accbg:light-dark(#fff0e6,#2a1c14);
+--warn:light-dark(#8a1010,#ffb3b3);--warnbg:light-dark(#fdeaea,#3a1616);
+--ok:light-dark(#1f5f2a,#9ee0a8);--okbg:light-dark(#e7f4e8,#14301a)}
+*{box-sizing:border-box}
+html{font-size:20px;scroll-padding-top:16px}
+html.big{font-size:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.7 'IBM Plex Sans Hebrew',system-ui,'Segoe UI',Arial,sans-serif}
+main,header .in,footer .in{max-width:38rem;margin:0 auto;padding:0 18px}
+a{color:var(--acc);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;inset-inline-start:8px;top:8px;background:var(--card);padding:10px 16px;border-radius:10px;z-index:9;transform:translateY(-200%)}
+.skip:focus{transform:none}
+header{padding:22px 0 8px}
+header .in{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.logo{font-weight:800;font-size:1.2rem;color:var(--ink);text-decoration:none}
+.size{margin-inline-start:auto;font:inherit;font-size:.85rem;padding:8px 14px;min-height:44px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+h1{font-size:1.9rem;line-height:1.2;margin:.6em 0 .3em}
+h2{font-size:1.45rem;line-height:1.25;margin:2.2em 0 .5em;padding-top:.6em;border-top:2px solid var(--line)}
+h3{font-size:1.15rem;margin:1.6em 0 .4em}
+p,li{max-width:34em}
+.lead{font-size:1.1rem;color:var(--mut)}
+.box{border-radius:16px;padding:16px 20px;margin:1.2em 0}
+.sos{background:var(--warnbg);color:var(--ink);border:2px solid var(--warn)}
+.sos b{color:var(--warn)}
+.sos ul{list-style:none;padding:0;margin:.6em 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:8px}
+.sos a{display:block;text-align:center;padding:10px;border-radius:12px;background:var(--card);color:var(--warn);font-weight:700;text-decoration:none;border:2px solid var(--warn)}
+.tip{background:var(--accbg)}
+html[data-pilot=closed] .p-open,html:not([data-pilot=closed]) .p-closed,html[data-bot=on] .no-bot{display:none!important}
+.pilot{background:var(--okbg);border:2px solid var(--ok)}
+.pilot b{color:var(--ok)}
+nav.toc{background:var(--card);border-radius:16px;padding:14px 20px;margin:1.2em 0}
+nav.toc ol{margin:.3em 0 0;padding-inline-start:1.4em}
+nav.toc li{margin:.35em 0}
+ol.steps{list-style:none;counter-reset:s;padding:0;margin:1em 0}
+ol.steps>li{counter-increment:s;position:relative;background:var(--card);border-radius:16px;padding:14px 18px 14px 18px;padding-inline-start:4rem;margin:0 0 12px;min-height:3.4rem}
+ol.steps>li::before{content:counter(s);position:absolute;inset-inline-start:14px;top:12px;width:2.3rem;height:2.3rem;border-radius:50%;background:var(--acc);color:var(--bg);font-weight:800;display:grid;place-items:center}
+.say{display:inline-block;background:var(--accbg);border:1px solid var(--line);border-radius:8px;padding:0 .4em;font-weight:700}
+table{border-collapse:collapse;width:100%;background:var(--card);border-radius:16px;overflow:hidden;margin:1em 0}
+th,td{text-align:start;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+
+@media(max-width:560px){table.cmd thead{display:none}table.cmd tr{display:block;padding:10px 14px;border-bottom:1px solid var(--line)}table.cmd td{display:block;padding:2px 0;border:0}}
+th{font-size:.9rem;color:var(--mut)}
+details{background:var(--card);border-radius:16px;margin:0 0 10px;padding:0 18px}
+summary{cursor:pointer;font-weight:700;padding:14px 0;min-height:44px;list-style-position:inside}
+details[open] summary{border-bottom:1px solid var(--line);margin-bottom:.4em}
+details p{margin:.5em 0 1em}
+.top{display:inline-block;margin-top:.4em;font-size:.85rem}
+footer{margin-top:3rem;padding:20px 0 40px;font-size:.85rem;color:var(--mut);border-top:2px solid var(--line)}
+footer a{color:inherit}
+@media print{.size,.skip,.top,nav.toc{display:none}body{background:#fff;color:#000}details{display:block}details>*{display:block}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">דילוג לתוכן</a>
+
+<header>
+  <div class="in">
+    <a class="logo" href="./">לובי</a>
+    <button class="size" type="button" id="size" aria-pressed="false">הגדלת טקסט</button>
+  </div>
+</header>
+
+<main id="main">
+<h1>עזרה: איך משתמשים בלובי</h1>
+<p class="lead">לובי הוא בוט בוואטסאפ. דרכו מדווחים על תקלות בבניין, כמו מעלית תקועה או נורה שרופה. לא צריך להתקין שום דבר. מספיק וואטסאפ.</p>
+
+<div class="box sos" role="note">
+  <p><b>במקרה חירום, לא כותבים לבוט.</b> בשריפה, ריח של גז, הצפה, אדם תקוע במעלית או כל סכנה, מתקשרים מיד:</p>
+  <ul>
+    <li><a href="tel:100">משטרה 100</a></li>
+    <li><a href="tel:101">מד״א 101</a></li>
+    <li><a href="tel:102">כבאות 102</a></li>
+  </ul>
+  <p style="margin-bottom:0">אדם תקוע במעלית: מתקשרים גם לחברת המעליות. המספר שלה כתוב בדרך כלל בתוך המעלית.</p>
+</div>
+
+<nav class="toc" aria-label="תוכן העניינים">
+  <b>במדריך הזה</b>
+  <ol>
+    <li><a href="#resident">לדיירים: איך מצטרפים</a></li>
+    <li><a href="#report">לדיירים: איך מדווחים על תקלה</a></li>
+    <li><a href="#after">מה קורה אחרי הדיווח</a></li>
+    <li><a href="#setup">לוועד הבית: איך מקימים בניין</a></li>
+    <li><a href="#committee">לוועד הבית: איך מטפלים בקריאות</a></li>
+    <li><a href="#faq">שאלות נפוצות</a></li>
+  </ol>
+</nav>
+
+<!-- ============ RESIDENTS: JOIN ============ -->
+<h2 id="resident">1. לדיירים: איך מצטרפים</h2>
+<p>מצטרפים פעם אחת בלבד. זה לוקח פחות מדקה.</p>
+<p>יש שתי דרכים. בחרו את הנוחה לכם.</p>
+
+<h3>דרך א: סורקים את הקוד בלובי</h3>
+<ol class="steps">
+  <li>מוצאים את הדף שהוועד תלה בלובי. יש עליו ריבוע שחור-לבן (קוד סריקה).</li>
+  <li>פותחים את המצלמה בטלפון ומכוונים אותה אל הריבוע.</li>
+  <li>על המסך מופיע קישור. לוחצים עליו.</li>
+  <li>וואטסאפ נפתח, וכבר כתובה בו הודעה. לוחצים על <b>שליחה</b>.</li>
+</ol>
+
+<h3>דרך ב: לוחצים על הקישור מהוועד</h3>
+<ol class="steps">
+  <li>בקבוצת הבניין, הוועד שולח הודעה עם קישור. לוחצים על הקישור.</li>
+  <li>וואטסאפ נפתח, וכבר כתובה בו הודעה. לוחצים על <b>שליחה</b>.</li>
+</ol>
+
+<h3>אחרי השליחה</h3>
+<ol class="steps">
+  <li>הבוט שואל באיזו דירה אתם גרים.</li>
+  <li>כותבים רק את מספר הדירה, למשל <span class="say">7</span>, ושולחים.</li>
+  <li>זהו, אתם מחוברים. מעכשיו אפשר לדווח.</li>
+</ol>
+
+<div class="box tip">
+  <p style="margin:0"><b>אין לכם את הקוד או את הקישור?</b> בקשו מהוועד את קוד הבניין. זה מספר של 6 ספרות. שלחו אותו לבוט בוואטסאפ, וזה יעבוד בדיוק אותו דבר.</p>
+</div>
+<a class="top" href="#main">חזרה למעלה</a>
+
+<!-- ============ RESIDENTS: REPORT ============ -->
+<h2 id="report">2. לדיירים: איך מדווחים על תקלה</h2>
+<p>פותחים את השיחה עם הבוט בוואטסאפ. היא נשארת אצלכם ברשימת הצ׳אטים, כמו כל איש קשר.</p>
+<ol class="steps">
+  <li>לוחצים על <b>דיווח על תקלה</b>. אפשר גם פשוט לכתוב מה קרה.</li>
+  <li>בוחרים נושא מהרשימה, למשל <b>מעלית</b>, <b>ניקיון</b> או <b>מים ונזילות</b>. אם אין נושא מתאים, בוחרים <b>אחר</b>.</li>
+  <li>כותבים במשפט אחד מה התקלה ואיפה. למשל: <span class="say">האור בקומה 3 לא נדלק</span>.</li>
+  <li>אם אפשר, שולחים תמונה של התקלה. אם לא, לוחצים <b>בלי תמונה</b>.</li>
+  <li>הבוט עונה עם <b>מספר קריאה</b>. זה הסימן שהדיווח התקבל.</li>
+</ol>
+
+<div class="box tip">
+  <p><b>מישהו כבר דיווח על אותה תקלה?</b> הבוט ישאל אם זו אותה תקלה. אם תלחצו <b>כן</b>, תצטרפו לקריאה הקיימת ותקבלו גם אתם את העדכונים. ככה הוועד לא מקבל את אותה תקלה עשר פעמים.</p>
+  <p style="margin:0"><b>התחרטתם באמצע?</b> כתבו <span class="say">ביטול</span>.</p>
+</div>
+
+<h3>איך רואים את הקריאות שלי</h3>
+<p>כותבים לבוט <span class="say">הקריאות שלי</span>, או לוחצים על הכפתור בשם הזה. הבוט שולח רשימה של הקריאות שלכם ומה המצב של כל אחת.</p>
+<a class="top" href="#main">חזרה למעלה</a>
+
+<!-- ============ AFTER ============ -->
+<h2 id="after">3. מה קורה אחרי הדיווח</h2>
+<ol class="steps">
+  <li>הבוט פותח קריאה עם מספר.</li>
+  <li>הקריאה נשלחת מיד לוועד הבית. אם הוועד הגדיר חברת ניהול או איש אחזקה, היא נשלחת גם אליהם.</li>
+  <li>כשמישהו מטפל בתקלה, הוועד שולח עדכון. העדכון מגיע אליכם בוואטסאפ, מהבוט.</li>
+  <li>כשהתקלה מתוקנת, הוועד סוגר את הקריאה. גם על זה תקבלו הודעה.</li>
+</ol>
+<p>כל מי שדיווח על אותה תקלה מקבל את אותם עדכונים. לא צריך לשאול בקבוצה &quot;מישהו כבר דיווח?&quot;.</p>
+<div class="box tip">
+  <p style="margin:0"><b>חשוב לדעת:</b> הבוט לא מתקן תקלות בעצמו. הוא רק מעביר את הדיווח למי שמטפל. כמה זמן לוקח התיקון תלוי בוועד ובמי שמטפל בבניין.</p>
+</div>
+<a class="top" href="#main">חזרה למעלה</a>
+
+<!-- ============ COMMITTEE: SETUP ============ -->
+<h2 id="setup">4. לוועד הבית: איך מקימים בניין</h2>
+<p>ההקמה נעשית בשיחה עם הבוט בוואטסאפ. אין טופס ואין שיחת מכירה. זה לוקח כ-2 דקות.</p>
+
+<div class="box pilot p-open">
+  <p style="margin:0"><b>מי שמצטרף עכשיו נשאר חינם לכל החיים.</b> ההצטרפות החינמית פתוחה ל-30 הבניינים הראשונים או עד 1 בינואר 2027, מה שמגיע קודם. לא מבקשים כרטיס אשראי. פרטים בשאלה <a href="#faq-cost">כמה זה עולה</a>.</p>
+</div>
+
+<h3>מה צריך להכין</h3>
+<ul>
+  <li>הכתובת של הבניין.</li>
+  <li>כמה דירות יש בבניין.</li>
+  <li>אם יש חברת ניהול או איש אחזקה: מספר הוואטסאפ או המייל שלהם. זה לא חובה.</li>
+</ul>
+
+<h3>שלב אחרי שלב</h3>
+<ol class="steps">
+  <li>פותחים שיחה עם הבוט בוואטסאפ, במספר [מספר הבוט]. כותבים <span class="say">שלום</span>.</li>
+  <li>לוחצים על <b>להקים בניין</b>.</li>
+  <li>כותבים את הכתובת: רחוב, מספר ועיר.</li>
+  <li>כותבים כמה דירות יש בבניין.</li>
+  <li>שולחים את המספר או המייל של מי שמטפל בתקלות. אם אין, כותבים <span class="say">אין</span>, והקריאות יגיעו רק אליכם.</li>
+  <li>כותבים את השם המלא שלכם.</li>
+  <li>הבוט מציג סיכום. בודקים שהכול נכון ולוחצים <b><span class="p-open">להפעיל</span><span class="p-closed">לתשלום</span></b>. אפשר גם ללחוץ <b>להתחיל מחדש</b>.</li>
+</ol>
+<p class="p-closed">הבוט שולח קישור לתשלום בכרטיס או ב-Bit. אחרי התשלום הבניין פעיל.</p>
+<p>בהפעלת הבניין אתם נהיים מנהלי הבניין בבוט, ומאשרים את <a href="mailto:ai@balgaly.com">תנאי השימוש</a>.</p>
+
+<h3>מה מקבלים בסוף</h3>
+<ol class="steps">
+  <li><b>קוד בניין</b> של 6 ספרות.</li>
+  <li><b>תמונה עם קוד סריקה.</b> מדפיסים אותה ותולים בלובי, ליד תיבות הדואר או במעלית.</li>
+  <li><b>הודעה מוכנה לדיירים.</b> מעבירים אותה לקבוצת הבניין: לוחצים לחיצה ארוכה על ההודעה, בוחרים <b>העברה</b>, ובוחרים את הקבוצה.</li>
+</ol>
+<div class="box tip">
+  <p style="margin:0"><b>טיפ:</b> יש דיירים מבוגרים שלא סורקים קודים? אפשר לכתוב על הדף בלובי גם את קוד הבניין בגדול, ולעזור להם לשלוח אותו לבוט פעם אחת.</p>
+</div>
+<a class="top" href="#main">חזרה למעלה</a>
+
+<!-- ============ COMMITTEE: HANDLE ============ -->
+<h2 id="committee">5. לוועד הבית: איך מטפלים בקריאות</h2>
+<p>כל קריאה חדשה מגיעה אליכם מהבוט, עם מספר הקריאה, מספר הדירה ותיאור התקלה.</p>
+<p>כדי לעדכן את הדיירים, כותבים לבוט הודעה קצרה. מתחילים במילה, אחריה מספר הקריאה, ואחריו הטקסט.</p>
+
+<table class="cmd">
+  <caption style="text-align:start;font-weight:700;padding:0 0 6px">הפקודות הנפוצות</caption>
+  <thead><tr><th scope="col">מה כותבים</th><th scope="col">מה זה עושה</th></tr></thead>
+  <tbody>
+    <tr><td><span class="say">עדכון 12 הטכנאי מגיע מחר</span></td><td>שולח את העדכון לכל מי שדיווח על קריאה 12.</td></tr>
+    <tr><td><span class="say">סגור 12 תוקן</span></td><td>סוגר את קריאה 12 ומודיע לדיירים.</td></tr>
+    <tr><td><span class="say">פתח 12</span></td><td>פותח מחדש קריאה שנסגרה.</td></tr>
+    <tr><td><span class="say">קריאות</span></td><td>מראה את כל הקריאות הפתוחות.</td></tr>
+    <tr><td><span class="say">תמונה 12</span></td><td>שולח את התמונה של קריאה 12.</td></tr>
+    <tr><td><span class="say">סיכום</span></td><td>סיכום של 7 הימים האחרונים.</td></tr>
+    <tr><td><span class="say">קישור</span></td><td>שולח שוב את קוד הבניין ואת הקישור לדיירים.</td></tr>
+    <tr><td><span class="say">מנהל 0501234567</span></td><td>מוסיף חבר ועד נוסף, שיקבל גם הוא כל קריאה.</td></tr>
+    <tr><td><span class="say">מנוי</span></td><td>מצב המנוי והמחיר.</td></tr>
+    <tr><td><span class="say">עזרה</span></td><td>רשימה מלאה של כל הפקודות.</td></tr>
+  </tbody>
+</table>
+<p>אם הגדרתם חברת ניהול בוואטסאפ, היא יכולה לענות לבוט, והתשובה תגיע אליכם.</p>
+<a class="top" href="#main">חזרה למעלה</a>
+
+<!-- ============ FAQ ============ -->
+<h2 id="faq">6. שאלות נפוצות</h2>
+
+<details id="faq-cost">
+  <summary>כמה זה עולה?</summary>
+  <p><b>לדיירים זה תמיד בחינם.</b> אם יש תשלום, הוא אחד לכל הבניין, והוועד משלם אותו.</p>
+  <p class="p-open"><b>מי שמצטרף עכשיו לא משלם, לכל החיים.</b> זה פתוח ל-30 הבניינים הראשונים או עד 1 בינואר 2027, מה שמגיע קודם. כדי לראות את המצב של הבניין שלכם, כותבים לבוט <span class="say">מנוי</span>.</p>
+  <p class="p-closed">בניינים שהצטרפו בפיילוט נשארים חינם לכל החיים.</p>
+  <p><span class="p-open">בניינים שיצטרפו אחרי שההצטרפות החינמית תיסגר ישלמו. </span>המחיר לחודש לפי גודל הבניין, כולל מע״מ:</p>
+  <table>
+    <thead><tr><th scope="col">דירות בבניין</th><th scope="col">מחיר לחודש</th></tr></thead>
+    <tbody>
+      <tr><td>עד 10</td><td>29 ש״ח</td></tr>
+      <tr><td>11 עד 30</td><td>47 ש״ח</td></tr>
+      <tr><td>31 עד 60</td><td>79 ש״ח</td></tr>
+      <tr><td>61 ומעלה</td><td>119 ש״ח</td></tr>
+    </tbody>
+  </table>
+  <p>אפשר לבטל בכל זמן.</p>
+</details>
+
+<details>
+  <summary>הבוט קורא את קבוצת הוואטסאפ של הבניין?</summary>
+  <p>לא. הבוט לא נמצא בשום קבוצה ולא קורא אותה. הוא מקבל רק הודעות שכותבים לו ישירות, בשיחה פרטית.</p>
+</details>
+
+<details>
+  <summary>מי רואה את המספר שלי ואת מה שכתבתי?</summary>
+  <p>הוועד ומי שהוועד הגדיר כמטפל בתקלות. הם רואים את הדיווח, את מספר הדירה ואת מספר הטלפון שלכם, כדי שיוכלו לטפל.</p>
+  <p>שכנים אחרים לא רואים את המספר שלכם. עדכונים לכל הבניין נשלחים מהבוט, לא מכם.</p>
+  <p>אנחנו לא מוכרים את המידע ולא משתמשים בו לפרסום. כל הפרטים ב<a href="mailto:ai@balgaly.com">מדיניות הפרטיות</a>.</p>
+</details>
+
+<details>
+  <summary>אפשר לדווח לבוט על מקרה חירום?</summary>
+  <p><b>לא.</b> הבוט רק מעביר הודעות, ואין ערובה שמישהו יקרא אותן מיד.</p>
+  <p>בשריפה, ריח של גז, הצפה, אדם תקוע במעלית או כל סכנה, מתקשרים מיד: משטרה <a href="tel:100">100</a>, מד״א <a href="tel:101">101</a>, כבאות <a href="tel:102">102</a>, או חברת המעליות.</p>
+</details>
+
+<details>
+  <summary>אני מדבר עם בן אדם?</summary>
+  <p>לא. זה בוט, תוכנה שעונה אוטומטית. הוא מבין את הכפתורים ואת המילים שמופיעות במדריך הזה. מי שמטפל בתקלה בפועל הוא הוועד או מי שהוועד בחר.</p>
+</details>
+
+<details>
+  <summary>צריך להתקין אפליקציה?</summary>
+  <p>לא. הכול קורה בתוך וואטסאפ, כמו שיחה רגילה.</p>
+</details>
+
+<details>
+  <summary>אין לי סמארטפון, או שקשה לי עם זה. מה עושים?</summary>
+  <p>אפשר לבקש משכן או מבן משפחה לדווח בשבילכם. כדאי שיכתבו בדיווח את מספר הדירה שלכם.</p>
+  <p>אפשר גם לבקש מהוועד עזרה בהצטרפות. זה נעשה פעם אחת בלבד.</p>
+</details>
+
+<details>
+  <summary>הבוט לא עונה. מה עושים?</summary>
+  <p>חכו כמה דקות ונסו לכתוב שוב. בדקו שיש לכם אינטרנט.</p>
+  <p>אם הבוט עונה שהשירות בבניין מושהה, הוועד כבר קיבל על זה הודעה. אפשר לפנות אליו.</p>
+  <p>אם זה דחוף, פנו ישירות לוועד.</p>
+</details>
+
+<details>
+  <summary>עברתי דירה לבניין אחר. מה עושים?</summary>
+  <p>לוחצים על הקישור של הבניין החדש, או סורקים את הקוד שבלובי שלו. אפשר גם לכתוב לבוט <span class="say">הצטרפות</span> ואחריו את קוד הבניין החדש, למשל <span class="say">הצטרפות 123456</span>. הבוט יעביר אתכם לבניין החדש וישאל שוב מה מספר הדירה.</p>
+</details>
+
+<details>
+  <summary>איך מפסיקים להשתמש בבוט?</summary>
+  <p><b>דייר:</b> פשוט מפסיקים לכתוב לבוט. אפשר גם לבקש מאיתנו למחוק את המידע שלכם, במייל [כתובת מייל].</p>
+  <p><b>ועד:</b> כותבים לבוט <span class="say">ביטול מנוי</span>. הבוט ימשיך לעבוד עד סוף התקופה ואז יפסיק לקבל דיווחים.</p>
+</details>
+
+<details>
+  <summary>הקוד של הבניין הגיע לאנשים שלא גרים בבניין. מה עושים?</summary>
+  <p>חבר ועד כותב לבוט <span class="say">קוד חדש</span>. הקוד הישן מפסיק לעבוד. אחר כך שולחים לדיירים את הקישור החדש. דיירים שכבר מחוברים נשארים מחוברים.</p>
+</details>
+
+<p style="margin-top:2em">לא מצאתם תשובה? כתבו לנו: [כתובת מייל].</p>
+<a class="top" href="#main">חזרה למעלה</a>
+</main>
+
+<footer>
+  <div class="in">
+    <p>לובי · בוט תקלות לבניינים מגורים · <a href="./">לדף הבית</a> · <a href="mailto:ai@balgaly.com">תנאי שימוש</a> · <a href="mailto:ai@balgaly.com">מדיניות פרטיות</a></p>
+  </div>
+</footer>
+
+<script>
+{
+  const b = document.getElementById('size'), r = document.documentElement;
+  const set = (on) => { r.classList.toggle('big', on); b.setAttribute('aria-pressed', on); b.textContent = on ? 'טקסט רגיל' : 'הגדלת טקסט'; };
+  try { set(localStorage.getItem('lobby-big') === '1'); } catch {}
+  b.addEventListener('click', () => { const on = !r.classList.contains('big'); set(on); try { localStorage.setItem('lobby-big', on ? '1' : '0'); } catch {} });
+}
+</script>
+</body>
+</html>
